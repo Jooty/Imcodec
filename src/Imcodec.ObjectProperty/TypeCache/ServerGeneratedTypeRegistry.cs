@@ -1104,6 +1104,9 @@ public partial record MinigameSigilInfo : CoreObjectInfo {
     [PropertyField(0x5A66B8B0, 31)] public ByteString m_successZone { get; set; }
     [PropertyField(0x8BAF14A0, 31)] public List<ByteString> m_successLocations { get; set; } = [];
     [PropertyField(0x23716AB9, 31)] public float m_countdownTimer { get; set; }
+    // The sigil's title on its interact prompt, as a string key.
+    // The client's own name for the field is unknown.
+    [PropertyField(0x8D357D29, 31)] public ByteString m_sigilTitle { get; set; }
 
     // HASH : 0xC8C87586
     // SIZE : 87 bits
@@ -1128,9 +1131,6 @@ public partial record MinigameSigilInfo : CoreObjectInfo {
 
     // HASH : 0x3741C8F6
     // SIZE : 65 bits
-
-    // HASH : 0x8D357D29
-    // SIZE : 232 bits
 
     // HASH : 0x721F110C
     // SIZE : 80 bits
