@@ -866,8 +866,10 @@ public partial record ResShowGUI : TypeCache.Result {
 
     public override uint GetHash() => 742393364;
 
-    [PropertyField(0x87918E6B, 31)] public ByteString m_guiDisplay { get; set; }
-    [PropertyField(0x0, 31)] public ByteString m_guiFile { get; set; }
+    // A byte, not a string, in the client's zone triggers: 1 for a GUI of one page, or the stage (1-4) to show for a
+    // staged display whose trigger names no file.
+    [PropertyField(0x87918E6B, 31)] public byte m_guiDisplay { get; set; }
+    [PropertyField(0xA1FB55E0, 31)] public ByteString m_guiFile { get; set; }
 
 }
 
