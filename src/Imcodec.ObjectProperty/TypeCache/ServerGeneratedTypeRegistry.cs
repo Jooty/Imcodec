@@ -955,6 +955,9 @@ public partial record ResInitiateCombat : TypeCache.Result {
     [PropertyField(0x4A39CF6A, 31)] public bool m_aggroTarget { get; set; }
     [PropertyField(0x1755F82C, 31)] public bool m_allPlayers { get; set; }
     [PropertyField(0xC15B9ED3, 31)] public string m_sigilLabel { get; set; } = "";
+    // The zone tags of the creatures that start the fight together, one per spawner (the tag of the object it
+    // spawns, in hex, such as "2F0AA2"): a boss and its minions, for example.
+    [PropertyField(0xC95CF2D2, 31)] public List<ByteString> m_monsterTags { get; set; } = [];
 
 }
 
