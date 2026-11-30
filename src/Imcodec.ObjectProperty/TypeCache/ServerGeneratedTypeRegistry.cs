@@ -866,8 +866,10 @@ public partial record ResShowGUI : TypeCache.Result {
 
     public override uint GetHash() => 742393364;
 
-    [PropertyField(0x87918E6B, 31)] public ByteString m_guiDisplay { get; set; }
-    [PropertyField(0x0, 31)] public ByteString m_guiFile { get; set; }
+    // A byte, not a string, in the client's zone triggers: 1 for a GUI of one page, or the stage (1-4) to show for a
+    // staged display whose trigger names no file.
+    [PropertyField(0x87918E6B, 31)] public byte m_guiDisplay { get; set; }
+    [PropertyField(0xA1FB55E0, 31)] public ByteString m_guiFile { get; set; }
 
 }
 
@@ -953,6 +955,9 @@ public partial record ResInitiateCombat : TypeCache.Result {
     [PropertyField(0x4A39CF6A, 31)] public bool m_aggroTarget { get; set; }
     [PropertyField(0x1755F82C, 31)] public bool m_allPlayers { get; set; }
     [PropertyField(0xC15B9ED3, 31)] public string m_sigilLabel { get; set; } = "";
+    // The zone tags of the creatures that start the fight together, one per spawner (the tag of the object it
+    // spawns, in hex, such as "2F0AA2"): a boss and its minions, for example.
+    [PropertyField(0xC95CF2D2, 31)] public List<ByteString> m_monsterTags { get; set; } = [];
 
 }
 
@@ -1104,6 +1109,9 @@ public partial record MinigameSigilInfo : CoreObjectInfo {
     [PropertyField(0x5A66B8B0, 31)] public ByteString m_successZone { get; set; }
     [PropertyField(0x8BAF14A0, 31)] public List<ByteString> m_successLocations { get; set; } = [];
     [PropertyField(0x23716AB9, 31)] public float m_countdownTimer { get; set; }
+    // The sigil's title on its interact prompt, as a string key.
+    // The client's own name for the field is unknown.
+    [PropertyField(0x8D357D29, 31)] public ByteString m_sigilTitle { get; set; }
 
     // HASH : 0xC8C87586
     // SIZE : 87 bits
@@ -1128,9 +1136,6 @@ public partial record MinigameSigilInfo : CoreObjectInfo {
 
     // HASH : 0x3741C8F6
     // SIZE : 65 bits
-
-    // HASH : 0x8D357D29
-    // SIZE : 232 bits
 
     // HASH : 0x721F110C
     // SIZE : 80 bits
